@@ -1,0 +1,33 @@
+*.iml
+.gradle
+.kotlin
+/local.properties
+/.idea/
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+/outputs
+/Screenshots_Light
+.externalNativeBuild
+.cxx
+local.properties
+
+# Android generated release artifacts
+/app/release
+
+# LaTeX build byproducts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+Project_Report/speaker_transcript.*

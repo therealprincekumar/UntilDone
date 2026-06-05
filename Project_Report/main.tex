@@ -1,0 +1,432 @@
+% ==========================================================
+% Internship / Term Project Report
+% Duration: 3 months | Length: 4 pages + References
+% ==========================================================
+
+\documentclass{article}
+\usepackage{spconf,amsmath,graphicx,hyperref}
+
+% -------------------------
+% Additional useful packages
+% -------------------------
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+% -------------------------
+% Custom definitions
+% -------------------------
+\def\x{{\mathbf x}}
+\def\L{{\cal L}}
+
+% -------------------------
+% Title and Author Info
+% -------------------------
+\title{UntilDone: A Local-First Productivity Analytics and Rule-Based Recommendation System}
+
+\name{Prince Kumar (Roll Number: 23035010136)}
+
+\address{
+Term Project Report (DA378: Term Project-II)\\
+Trimester 8\\[0.5em]
+B.Sc. (Honours) Data Science and Artificial Intelligence\\
+Indian Institute of Technology Guwahati, India\\
+\texttt{prince0136@op.iitg.ac.in}
+}
+
+\begin{document}
+\ninept
+\maketitle
+
+% ==========================================================
+% Abstract
+% ==========================================================
+\begin{abstract}
+This report presents UntilDone, a local-first Android application for goal
+tracking, focus-session logging, and personal productivity analytics. The
+project addresses a common limitation of productivity tools: users often record
+goals and activity, but receive little data-driven guidance about which task
+requires attention next. UntilDone stores user activity locally in SQLite and
+derives behavioral time-series features from missions, daily logs, mission-level
+progress logs, and focus sessions. A deterministic, rule-based insight engine
+uses recent progress, consistency, target gaps, exponential moving averages, and
+linear trend estimates to forecast completion pace, assign heuristic risk
+scores, and recommend a next focus block. The system was implemented in Kotlin
+with Jetpack Compose and validated using unit tests and Android debug build
+verification. The key outcome is a privacy-preserving productivity assistant
+that remains relevant to Data Science and Artificial Intelligence through data
+collection, feature extraction, time-series analysis, forecasting heuristics,
+and explainable recommendations, without relying on cloud analytics services or
+opaque third-party models.
+\end{abstract}
+
+% ==========================================================
+% Keywords
+% ==========================================================
+\begin{keywords}
+Behavioral Analytics, Time-Series Analysis, Recommendation System, Android,
+SQLite, Jetpack Compose
+\end{keywords}
+
+% ==========================================================
+\section{Introduction}
+% ==========================================================
+
+Personal productivity applications commonly help users create goals, track
+tasks, and record completed work. However, many such systems stop at basic
+record keeping: they show progress, but they do not convert the accumulated
+activity data into actionable guidance. This creates a practical data science
+problem. A user produces repeated behavioral signals such as completed units,
+focus-session duration, active days, missed daily targets, and mission progress,
+but the application must transform these signals into interpretable insights
+without compromising privacy.
+
+UntilDone was developed as a local-first Android application for people who
+want to execute goals rather than only plan them. Users create ``missions'',
+define daily and total targets, log progress, and use a focus timer for deep
+work. The DSAI contribution of the project is a smart insight layer that treats
+these logs as a private time-series dataset. The insight layer extracts
+features, estimates short-term trends using standard forecasting ideas
+\cite{hyndman2021forecasting}, scores mission risk, and recommends the next
+mission and focus duration in the spirit of explainable recommender systems
+\cite{ricci2015recommender}. All insight computation runs on-device; the
+project does not send personal activity logs to a backend or cloud AI service.
+
+The report is organized as follows. Section~2 defines the problem and
+objectives. Section~3 describes the data model, workflow, and insight engine.
+Section~4 presents implementation validation and test results. Section~5
+discusses trade-offs and limitations, and Section~6 concludes with future work.
+
+% ==========================================================
+\section{Problem Statement and Objectives}
+% ==========================================================
+
+\subsection{Problem Statement}
+The problem is to design and implement a privacy-preserving productivity system
+that converts user progress logs into explainable recommendations. The system
+must support goal tracking and focus-session logging, but it must also answer
+questions such as: Which mission should the user work on next? Is a mission
+falling behind its planned pace? How many days may be required to complete it?
+What focus block is appropriate for the current risk level?
+
+The main constraints are:
+\begin{itemize}[noitemsep]
+    \item personal productivity data used for insights should remain on the
+    Android device unless the user explicitly creates a backup;
+    \item recommendations must be explainable rather than opaque;
+    \item the system should work with small personal datasets;
+    \item the user interface must remain consistent with the existing UntilDone
+    design language.
+\end{itemize}
+
+\subsection{Objectives}
+The specific objectives of the project were:
+\begin{enumerate}[noitemsep]
+    \item Design a local data model for missions, focus sessions, daily logs,
+    and mission-level progress history.
+    \item Implement a native Android application using Kotlin, SQLite, and
+    Jetpack Compose.
+    \item Extract behavioral time-series features from recent user activity.
+    \item Build an explainable rule-based insight engine for completion
+    forecasting, risk scoring, and next-mission recommendation.
+    \item Integrate the smart insights into the existing UI/UX without making
+    the application feel like a separate analytics dashboard.
+    \item Validate the implementation using unit tests and Android build checks.
+\end{enumerate}
+
+% ==========================================================
+\section{Methodology / Approach}
+% ==========================================================
+
+\subsection{Overall Workflow}
+UntilDone follows a local data pipeline. The user creates a mission, logs
+progress or focus time, and the application updates SQLite tables. The insight
+screen reads the local dataset and passes it to the insight engine, which
+computes features, produces mission-level forecasts, and displays a Smart Plan
+card in the Insights screen.
+
+\begin{figure}[t]
+    \centering
+    \resizebox{\columnwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.9cm,
+        block/.style={draw, rounded corners, align=center, minimum width=2.25cm,
+        minimum height=0.72cm, font=\scriptsize},
+        arrow/.style={-{Latex[length=2mm]}, thick}
+    ]
+        \node[block] (input) {User Activity\\missions, progress, focus};
+        \node[block, right=of input] (sqlite) {Local SQLite\\private logs};
+        \node[block, right=of sqlite] (features) {Feature\\Extraction};
+        \node[block, below=of features] (engine) {Insight Engine\\forecast + risk};
+        \node[block, left=of engine] (ui) {Smart Plan\\Compose UI};
+        \draw[arrow] (input) -- (sqlite);
+        \draw[arrow] (sqlite) -- (features);
+        \draw[arrow] (features) -- (engine);
+        \draw[arrow] (engine) -- (ui);
+        \draw[arrow] (ui) -- node[above, font=\tiny]{action} (input);
+    \end{tikzpicture}
+    }
+    \caption{Local workflow used by UntilDone. User activity is stored on-device,
+    transformed into behavioral features, and converted into explainable smart
+    recommendations.}
+    \label{fig:workflow}
+\end{figure}
+
+The data pipeline contains four primary tables. The \texttt{journeys} table
+stores mission title, tag, target, daily target, current progress, and focus
+time. The \texttt{daily\_logs} table stores aggregate daily progress, focus
+minutes, and number of missions worked on. The \texttt{journey\_progress\_logs}
+table stores per-mission progress by date; this is important because different
+missions may use different units such as pages, tasks, or hours. The
+\texttt{focus\_sessions} table stores completed timer sessions.
+
+\subsection{Technical Details}
+The insight engine is implemented as a pure Kotlin module so that the logic can
+be tested independently from Android UI code. For each active mission, the
+engine constructs a 14-day mission-level progress series
+\(\{p_1,p_2,\ldots,p_{14}\}\). Missing dates are treated as zero progress. The
+recent pace is estimated using an exponential moving average:
+\begin{equation}
+s_t = \alpha p_t + (1-\alpha)s_{t-1},
+\end{equation}
+where \(\alpha=0.35\) in the current implementation. A linear trend slope is
+also estimated over the 14-day series:
+\begin{equation}
+\beta = \frac{\sum_i (i-\bar{i})(p_i-\bar{p})}{\sum_i (i-\bar{i})^2}.
+\end{equation}
+The predicted daily pace combines smoothed mission history, a small trend
+adjustment, and the user's planned daily target:
+\begin{equation}
+m = \max(0, s + 2\beta),
+\end{equation}
+\begin{equation}
+\hat{r} = 0.75m + 0.25r_{\mathrm{target}},
+\end{equation}
+when mission history is available. If mission-level history is not yet
+available, the system falls back to the mission's daily target adjusted by the
+user's overall consistency score and the aggregate trend:
+\begin{equation}
+\hat{r} =
+r_{\mathrm{target}}\left(0.55 + \frac{C}{200}\right)
+\operatorname{clip}\left(1 + 0.04\gamma, 0.8, 1.15\right),
+\end{equation}
+where \(C\) is consistency score and \(\gamma\) is the aggregate trend slope
+clipped to the interval \([-2,2]\). The predicted days to completion are:
+\begin{equation}
+\hat{d} = \left\lceil \frac{\max(1, R)}{\max(0.15, \hat{r})} \right\rceil,
+\end{equation}
+where \(R\) is remaining mission progress.
+
+The risk score is a heuristic score in the range \(0\)--\(100\). When history
+is available, it combines four signals: delay relative to the planned pace,
+today's daily target gap, overall consistency, and positive or negative recent
+trend. Without history, it falls back to a conservative score based on today's
+target gap and remaining completion ratio. The recommendation score ranks active
+missions using risk, remaining workload, whether today's minimum is incomplete,
+and whether the mission is close to completion. The output is intentionally
+explainable: the UI reports the recommended mission, the focus block, the risk
+score, the forecast, and short evidence such as active days and recent focus
+minutes.
+
+The mobile application was implemented using Kotlin and Jetpack Compose
+\cite{androidCompose}. SQLite was used through Android's local database APIs,
+keeping the project lightweight and local-first \cite{androidSQLite,sqliteDocs}.
+The UI follows UntilDone's existing neutral card-based visual system, using
+compact cards, restrained typography, and the same navigation patterns used by
+the Home, Missions, and Settings screens.
+
+The implementation evidence is distributed across the codebase. The database
+layer defines local tables and migration logic. The activity layer records daily
+and mission-specific progress. The insight engine computes forecasts and
+recommendations as a pure Kotlin module. The Analytics screen presents these
+signals through Smart Plan and Forecast Signals cards. This separation makes the
+DSAI component testable while keeping the mobile user experience simple.
+
+\subsection{Implementation Mapping}
+The project was organized so that each DSAI-related capability maps to a clear
+implementation component. The \texttt{AppDatabase} class extends
+\texttt{SQLiteOpenHelper} and owns the local schema, including migration logic
+for the mission-level progress table. The \texttt{MainActivity} layer connects
+user actions to the data model: when a user logs mission progress, both the
+aggregate daily log and the per-mission progress log are updated. The focus
+timer inserts completed \texttt{FocusSession} records and adds focus minutes to
+the corresponding daily log. This ensures that the insight engine receives
+structured behavioral signals rather than relying on screen state or temporary
+UI values.
+
+The \texttt{ProductivityInsightEngine} is intentionally separated from Compose
+UI code. Its inputs are plain lists of journeys, daily logs, focus sessions, and
+journey progress logs; its output is a \texttt{ProductivityInsight} object that
+the UI can display. This design improves reproducibility because the same logic
+can be executed in unit tests without launching Android screens. It also keeps
+the recommendation traceable: the UI can show not only the selected mission but
+also the risk level, predicted completion time, focus duration, and evidence
+signals that led to the recommendation.
+
+% ==========================================================
+\section{Experiments and Results}
+% ==========================================================
+
+\subsection{Experimental Setup}
+The project was validated on the local Android build environment. Because this
+is a personal productivity application, the project does not assume a large
+public dataset. Instead, validation focuses on correctness of the data pipeline,
+recommendation logic, edge-case handling, and build reliability. Unit tests were
+written for the insight engine using synthetic but realistic activity traces.
+The Android project was then compiled using the Gradle debug build.
+
+The evaluation checks were:
+\begin{itemize}[noitemsep]
+    \item high-risk sparse progress should recommend the mission that missed
+    today's target;
+    \item consistent progress should produce a low-risk forecast;
+    \item unrelated mission history should not alter another mission's
+    mission-specific forecast;
+    \item the empty-history state should produce a safe default recommendation;
+    \item the Android debug build should complete successfully.
+\end{itemize}
+
+\subsection{Results}
+Table~\ref{tab:validation} summarizes the validation results. The tests passed
+and the application built successfully.
+
+\begin{table}[t]
+\centering
+\caption{Validation results for the insight engine and Android build.}
+\label{tab:validation}
+\begin{tabular}{p{3.2cm}p{2.0cm}p{2.0cm}}
+\toprule
+\textbf{Check} & \textbf{Expected} & \textbf{Observed}\\
+\midrule
+Sparse progress with missed daily target & High-risk mission recommended &
+Passed\\
+Seven days of consistent work & Low-risk forecast & Passed\\
+Mixed mission units/history & Forecast isolation & Passed\\
+No active mission/history & Safe default plan & Passed\\
+Unit tests & Insight engine tests green & Passed\\
+Debug build & APK builds successfully & Passed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final implementation adds Smart Plan and Forecast Signals cards to the
+Insights screen. The Smart Plan card recommends the next mission, suggests a
+focus duration, shows a risk score, and reports the forecast explanation. The
+Forecast Signals card reports momentum, consistency, and evidence signals. The
+feature is actionable: tapping a recommended mission opens the mission detail
+screen, while the empty recommendation state opens the create-mission flow.
+
+\subsection{Reproducibility Notes}
+The validation process was designed around the constraints of a personal
+productivity system. A large benchmark dataset is not available because user
+behavioral data is private and local. Therefore, the tests use synthetic traces
+that mimic realistic cases: sparse work history, consistent work history,
+mission histories with different units, and empty-history states. These tests
+verify that the recommendation engine behaves correctly under conditions that a
+real user can encounter.
+
+The Android build check complements the unit tests. Passing
+\texttt{assembleDebug} verifies that the Compose screens, data classes, Android
+manifest, database layer, and Gradle configuration compile together. This is
+important because the DSAI component is not a standalone script; it is embedded
+inside a working mobile application. During the implementation audit, the
+backup/restore path was also checked so that restored mission-level progress
+logs map to restored journey identifiers. This protects the historical data
+used by the forecast model after a user restores a backup.
+
+% ==========================================================
+\section{Discussion}
+% ==========================================================
+
+The project is aligned with DSAI because it goes beyond static goal tracking.
+It collects structured behavioral data, performs feature extraction, estimates
+time-series trends, forecasts completion pace, and ranks recommendations. The
+approach is not presented as a trained machine learning model; it is a
+deterministic, rule-based recommendation system. This design is appropriate for
+the current application because early users may have very small datasets, and
+explainability is more important than black-box accuracy.
+
+The most important design trade-off is privacy versus centralized intelligence.
+A cloud-based service could aggregate data across many users and train a larger
+model, but that would conflict with the project's privacy goal. UntilDone
+therefore uses only local data and local computation. Another trade-off is
+model complexity. A rule-based model is easier to explain and test, but it is
+not calibrated against a large benchmark dataset. The risk score should be
+understood as a heuristic warning signal, not a statistically certified
+probability of failure.
+
+The addition of \texttt{journey\_progress\_logs} is critical for correctness.
+Without mission-level history, aggregate daily progress can mix different units
+and lead to weak mission-specific forecasts. By storing progress per mission,
+the system can forecast pages for a reading mission and tasks for a coding
+mission independently.
+
+Limitations remain. The current model does not learn personalized parameters
+over time; it uses fixed weights. The evaluation uses synthetic test scenarios
+and build verification rather than a longitudinal user study. Future real-world
+evaluation should compare predicted completion dates against actual completion
+dates and measure whether smart recommendations improve consistency.
+
+Another limitation is that the current risk score is not a calibrated
+probability. It is a ranking and warning signal that helps the user decide what
+to do next. This is acceptable for the current scope because the application is
+designed for small personal datasets and must remain understandable to users.
+However, it also means that future improvements should evaluate whether the
+score correlates with actual missed targets or delayed mission completion.
+
+% ==========================================================
+\section{Conclusion and Future Work}
+% ==========================================================
+
+UntilDone was developed as a local-first Android productivity system with a
+DSAI-aligned insight layer. The project implements mission tracking, focus
+session logging, local backup/restore, and a smart recommendation engine based
+on time-series features, trend analysis, completion forecasting, and heuristic
+risk scoring. The analytics path preserves privacy because logs are stored
+locally and forecasts and recommendations are computed on the user's device.
+
+Future work can improve the system in four directions. First, the fixed
+heuristic weights can be calibrated using longitudinal user data. Second, the
+application can add explicit evaluation metrics such as mean absolute error
+between predicted and actual completion dates. Third, the system can support
+more advanced personalization, such as adapting focus block recommendations to
+the user's demonstrated attention patterns. Fourth, an optional on-device
+machine learning model such as TensorFlow Lite could be explored after enough
+mission-level data is collected, while preserving the local-first privacy
+principle.
+
+% ==========================================================
+\section{Artifacts and Demonstrations}
+% ==========================================================
+
+The project artifacts are:
+\begin{itemize}[noitemsep]
+    \item \textbf{Source Code Repository:} \url{https://github.com/therealprince/UntilDone}
+    \item \textbf{Local Project Path:} \texttt{C:\textbackslash Dev\textbackslash UntilDone}
+    \item \textbf{Android Debug Build:} generated with \texttt{assembleDebug}
+    \item \textbf{Validation Tests:} executed with \texttt{testDebugUnitTest}
+    \item \textbf{Project Presentation:} PowerPoint deck prepared for the
+    term-project viva and video recording.
+    \item \textbf{Existing UI Screenshots:} see \texttt{Screenshots}.
+\end{itemize}
+
+\textbf{Declaration alignment note:} The submitted project is relevant to Data
+Science and Artificial Intelligence because it implements local behavioral data
+collection, mission-level time-series analysis, forecasting heuristics, risk
+scoring, and explainable recommendations. AI-assisted tools, if used during
+development or report preparation, should be treated only as supportive aids;
+the author should review, understand, and take responsibility for the final
+submission.
+
+% ==========================================================
+% References
+% ==========================================================
+\clearpage
+{\fontsize{8}{9}\selectfont
+\bibliographystyle{IEEEbib}
+\bibliography{refs}
+}
+
+\end{document}

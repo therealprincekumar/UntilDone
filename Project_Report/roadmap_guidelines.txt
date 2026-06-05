@@ -1,0 +1,334 @@
+             BSc (Hons)
+Data Science and Artificial Intelligence
+
+
+
+    Mehta Family School of Data Science & Artificial Intelligence
+                  Online Education and Skilling
+         Indian Institute of Technology Guwahati
+                DA377                         DA378       DA379            3rd Year
+
+
+
+    Your Roadmap to
+
+    Internship & Term Project
+    Submission
+
+    BSc (Hons) Data Science & Artificial Intelligence · IIT Guwahati Online Degree
+
+
+*Note: For Internal Reference Only. Not for Public Use.
+What We Will Cover Today
+Your complete guide — step by step
+
+
+
+
+              01                                                   02                    03                         03
+
+
+            Eligibility & Overview                                 Finding Your Internship                     Writing the Report
+
+            Who can register? What's the                                                                       LaTeX + IEEE format — 4 pages + refs
+                                                                IIT GWH Portal, LinkedIn & more
+            difference?
+
+
+
+
+  04                                         05                                       06                                       07
+
+Recording Your Video                       Viva Voce Preparation                    Marks & Grading                          Tips for Success
+
+10-min presentation guide                  10-min live evaluation — 60 marks!       How you are scored and graded            Do's, don'ts & winning strategies
+ Step 1 — Are You Eligible?
+ Complete all Year 1 & Year 2 courses first
+
+
+
+    ✅ Eligibility Checklist                                                  📚 3 Internship Courses
+
+                                                                                DA 377                            (September – November)
+    ✓ Completed all Year 1 courses (Trim I–III)
+                                                                                Internship-I / Term Project-I
+                                                                                3rd Year · Trimester I
+
+    ✓ Completed all Year 2 courses (Trim I–III)
+                                                                                DA 378                                        (January – April)
+                                                                                Internship-II / Term Project-II
+    ✓ 6 trimesters of coursework done
+                                                                                3rd Year · Trimester II
+
+
+
+    ✓ No pending backlogs from Y1 & Y2                                          DA 379                                           (May – July)
+                                                                                Internship-III / Term Project-III
+                                                                                3rd Year · Trimester III
+
+
+
+⚠️ You may begin working on your Internship or Term Project at any time. Registration is only a formal requirement and does not prevent you from starting
+your work early.
+ Internship OR Term Project — Your Choice
+ Both count equally for credits
+
+
+
+
+     🏢 Internship                                                                                 💡 Term Project
+
+     → Work at a real company                                                                     → Independent research / build project
+
+
+     → Gain industry experience                                                VS                 → Flexible timeline, self-paced
+
+
+     → Build professional network                                                                 → Good fallback if internship delays
+
+
+     → Can be remote or on-site                                                                   → No external company needed
+
+
+                                                                                                  → Can explore any DS/AI problem
+
+
+
+
+💬 Pro Tip: Start hunting for an internship early. If it's getting delayed or you can't find one, switch to a Term Project — don't waste time!
+Step 2 — Finding Your Internship
+Explore every avenue available to you
+
+
+
+                                                               OFFICIAL                                                                    POPULAR
+ IIT Guwahati INP Portal                                                      LinkedIn
+ oes.iitg.ac.in/inp                                                           linkedin.com/jobs
+
+
+ Dedicated portal for online students. Companies post opportunities here      Search 'Data Science Intern', 'ML Intern', 'AI Intern'. Connect with alumni,
+ specifically for BSc DS&AI students. Login → Student Login.                  set job alerts, reach out to hiring managers directly.
+
+
+
+
+                                                             RECOMENDED                                                                    PORTOLIO
+ Internshala / Indeed                                                         Kaggle / GitHub
+ internshala.com                                                              kaggle.com
+
+
+ Internshala is India's #1 platform for student internships. Filter by Data   Showcase your projects here to attract recruiters. A strong Kaggle profile
+ Science, Python, Machine Learning domains.                                   or GitHub portfolio speaks louder than a CV.
+https://oes.iitg.ac.in/inp/
+Internship Evaluation Components
+
+
+
+
+     Report           Video Submission   Viva Voce
+ Step 3 — Writing Your Report
+ IEEE Format · LaTeX · 4 pages content + 1 page references · 20 marks
+
+
+
+    📄 Report Requirements                                                          ⚡ LaTeX on Overleaf
+
+    IEEE two-column format                                                           1    Go to:
+                                                                                          https://www.overleaf.com/read/cckwcdqdwbjp#ca563f
+    Strict template — no deviations
+
+                                                                                     2
+                                                                                          Click 'Copy Project' to your own account
+    Written in LaTeX (mandatory)
+    Use Overleaf — it's free & easy
+                                                                                     3
+                                                                                          Fill in your name, course code, trimester
+
+    4 pages of content
+                                                                                     4
+    + 1 page for references (total 5 pages)                                               Write your content in the template sections
+
+
+    Reads like a research paper                                                      5
+                                                                                          Compile and download the PDF
+    Abstract, Intro, Methods, Results, Conclusion and References
+
+
+
+💡 You can create your report by using the template hosted at the Overleaf link: https://www.overleaf.com/read/cckwcdqdwbjp#ca563f
+Report Writing Essentials
+
+• Use a crisp, self-explanatory, and attention-grabbing title.
+                                    20
+• Structure the report properly and write it clearly.
+                                                                 60
+• For example, the Introduction should clearly explain the topic and context of
+         MARKS
+  the work.
+• State the  objectives of the work in bullet points for better readability.
+         Report
+• Include the architecture or mathematics behind the work wherever
+  applicable.
+• Mention the future scope of the work in the Conclusion section.
+• The plagiarism level should be below 20 percent.
+• Check your references carefully before submission.
+Step 4 — Your 10-Minute Video Presentation
+Upload to YouTube · Use IIT GWH title slide template · 20 marks
+
+
+   0:00–0:30      Title Slide + Intro                                              0:30–1:30      Problem Statement
+
+Show IIT template slide                                                         What problem did you solve? Why is it relevant?
+
+
+   1:30–2:30      Tools & Dataset                                                  2:30–5:00      Code Walkthrough
+
+Python, Pandas, Scikit-learn, etc. Show dataset on screen.                      Screen share your code — explain key decisions, not every line.
+
+
+   5:00–7:30      Results & Outputs                                                7:30–9:00      Evaluation Metrics
+
+Show charts, predictions, metrics. Interpret results aloud!                     Accuracy / F1 / RMSE — what do the numbers mean?
+
+
+   9:00–10:00     Wrap Up
+
+Summary, key learnings, future scope.
+
+
+
+
+ ⚠️ COMPULSORY: Your FACE must be visible throughout. Start with the IIT Guwahati title slide template. Use it also as your YouTube thumbnail. State
+ your name, programme & which internship number you're submitting.
+                                              INTERNSHIP/TERM PROJECT
+
+
+
+
+                                            [Your Project Title Here]
+
+
+                                            Student Name :         [Your Full Name]
+                                            Student ID :           [Roll No]
+                                            Email ID :             [Your official IITG Email ID]
+Indian Institute of Technology Guwahati
+                                            Programme :            BSc. (Hons.) Data Science & AI
+                                            Course Code :          [e.g. DS301]
+   BSc. (Hons.) Data Science & Artificial   Course Name :          [e.g. Internship-I]
+                Intelligence
+        Online Degree Programme             Trimester :            [VII / VIII / IX]
+Video Presentation Guidelines
+
+• Keep your video concise and within 10 minutes.
+
+                                    20                          60
+• Make the video standalone, as it will help you prepare for the viva and can
+  also serve as a demo to showcase your work to recruiters.
+• The video   should clearly show the model or app you have developed, and not
+          MARKS
+  just the presenter speaking on screen.
+          Report
+• Show the results clearly and include brief discussion instead of only stating
+  them.
+• Do not keep the submitted YouTube video private. It should be set to either
+  Unlisted or Public for evaluation purposes.
+Step 5 — Viva Voce (Live Evaluation)
+Zoom · 10 minutes · 60 marks — this is the BIG one!
+
+
+
+  📌 Before the Call                                   🔍 What Evaluators Look For
+
+  → Keep your IITG ID card ready
+  → Laptop fully charged
+                                                         Do you understand the problem?        60
+  → Quiet, well-lit room
+                                                         Can you explain your methodology?     MARKS
+  → Professional attire — camera ON
+  → Join 10 mins early (Waiting Room)
+                                                         Do you know your tools & code?
+
+
+                                                         Can you interpret your results?
+  🎥 During the Call
+
+  → Video ON at all times — mandatory
+                                                         Honest reflection on limitations?
+  → Correct official Zoom display name
+  → Stable WiFi, use laptop (not phone)
+                                                         Can you answer follow-up questions?
+  → Don't exit until formally dismissed
+ Step 6 — Marks & Grading Structure
+ Know what you're aiming for — minimum 45 to pass
+
+
+
+
+               20 MARKS
+                                                        20  MARKS
+                                                                                        60
+                                                                                         MARKS
+
+             Report / Article                         Video Submission                  Viva Voce
+
+
+
+
+                                   TOTAL: 100 Marks    |    Minimum to Pass: 45 / 100
+
+Grade Mapping
+
+     AA                AB                BB           BC            CC         CD       DD          F
+    90–100             80–89             70–79      60–69           55–59      50–54    45–49       0–44
+Step 7 — Tips for Success — Don't Leave Marks on the Table!
+Smart strategies to maximise your score
+
+
+
+
+ 🚀                                        📝                             🎥                                      💬
+Start Early                          Own Your Report                   Practice Your Video                    Explain, Don't Just Show
+                                     Write like a researcher. Clear
+Begin internship search in Year 2.                                     Record a dry run. Watch it back. Fix   In video & viva — tell us WHY, not
+                                     Abstract, solid Methods, strong
+Don't wait for 3rd year to start.                                      pacing & clarity before final.         just WHAT. Evaluators love insight.
+                                     Results.
+
+
+
+
+ 🔍                                        ⏱⏱                            🌐                                      ⏱
+Know Your Code Cold                  Submit Rolling — Early            Build Your Portfolio                   Network on LinkedIn
+                                                                                                              Connect with your internship
+Be ready to explain every function                                     Put your project on GitHub. Link it
+                                     D Submit early and get credits                                           supervisor and classmates on
+you wrote. No exceptions.                                              from your report & video.
+                                                                                                              LinkedIn.
+You've Got This! 🚀
+Your internship & projects are the bridge between
+classroom learning and real-world impact.
+
+
+ Start early                                       Stay consistent                                 Reflect deeply
+
+ Don't wait for the 'perfect' opportunity          Rolling submission — don't let it pile up       The viva rewards genuine understanding
+
+
+
+
+                                        Questions? Reach out via the student portal · oes.iitg.ac.in
+         MARKS
+                                     20
+                                Dr. Kashmiri Jadhav
+                                Project Officer
+                                                                   60
+         Report                 Online Education and Skilling
+                                IIT Guwahati
+                                inpevaluation@iitg.ac.in
+
+
+
+
+   For any queries related to internship / term project submission or evaluation,
+please raise a query through the portal or write to us at inpevaluation@iitg.ac.in.
+
